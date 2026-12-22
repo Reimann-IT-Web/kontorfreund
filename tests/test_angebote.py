@@ -10,6 +10,7 @@ from django.core import mail
 from django.core.exceptions import ValidationError
 from django.core.mail.backends import locmem
 from django.urls import reverse
+from django.utils import timezone
 from pypdf import PdfReader
 
 from angebote.models import Angebot, Position
@@ -311,20 +312,22 @@ def test_versand_mit_pdf_anhang(client, firma, kunde, monkeypatch):
     firma.mail_server = "smtp.muster.test"
     firma.save()
     monkeypatch.setattr(versand, "SmtpVersand", lambda **_: locmem.EmailBackend())
-    angebot = fertiges_angebot(client, kunde)
+    heute = timezone.localdate()
+    angebot = fertiges_angebot(client, kunde, datum=heute.isoformat())
+    nummer = angebot.nummer
     seite = client.get(reverse("angebote:bearbeiten", args=[angebot.pk])).text
-    assert "Es gilt bis zum 29.11.2026" in seite
+    assert f"Es gilt bis zum {heute + timedelta(days=30):%d.%m.%Y}" in seite
     client.post(
         reverse("angebote:bearbeiten", args=[angebot.pk]),
         {
             "an": "buchhaltung@baeckerei.test",
-            "betreff": "Angebot 260001",
+            "betreff": f"Angebot {nummer}",
             "text": "Anbei.",
             "kopie": "on",
         },
     )
     nachricht = mail.outbox[0]
-    assert nachricht.attachments[0].filename == "Angebot-260001.pdf"
+    assert nachricht.attachments[0].filename == f"Angebot-{nummer}.pdf"
     angebot.refresh_from_db()
     assert angebot.versendet_an == "buchhaltung@baeckerei.test"
     assert angebot.stand == "versendet"
