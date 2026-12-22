@@ -1,9 +1,10 @@
 # Änderungen
 
-## Unveröffentlicht
+## 0.49.1 – 22.12.2026
 
 - Rechnung, Angebot und Auftragsbestätigung: Die Rückfrage vor dem Verlassen mit ungespeicherten Eingaben erscheint jetzt im Aussehen von Kontorfreund, mit „Weiter bearbeiten“ und „Ohne Speichern verlassen“. Nur beim Neuladen, Zurückgehen und Schließen des Tabs fragt weiterhin der Browser selbst.
 - Rückfragen vor dem Löschen, Sperren, Festschreiben einer Serie und anderen endgültigen Aktionen erscheinen im ganzen Programm im selben Aussehen statt als Fenster des Browsers. Auf dem Bestätigungsknopf steht, was passiert, etwa „Entwurf löschen“.
+- Bibliotheken für Verschlüsselung (cryptography 51.0.1) und PDF-Vorschau (pypdfium2 5.15.2) aktualisiert.
 
 ## 0.49.0 – 22.12.2026
 
