@@ -1,0 +1,14 @@
+{% load kf %}{# Rückfrage vor dem Verlassen des Editors mit ungespeicherten Eingaben; geöffnet von static/js/app.js. #}
+<dialog class="notice-dialog ask-dialog" id="ungespeichert-dialog" aria-labelledby="ungespeichert-titel" aria-describedby="ungespeichert-text">
+  <form method="dialog">
+    <span class="ask-icon">{% icon "alert" %}</span>
+    <div>
+      <h2 id="ungespeichert-titel">Ohne Speichern verlassen?</h2>
+      <p id="ungespeichert-text">Ihre letzten Eingaben sind noch nicht gespeichert und gehen dabei verloren.</p>
+    </div>
+    <p class="actions">
+      <button class="btn" value="verlassen">Ohne Speichern verlassen</button>
+      <button class="btn btn-primary" value="bleiben" autofocus>Weiter bearbeiten</button>
+    </p>
+  </form>
+</dialog>

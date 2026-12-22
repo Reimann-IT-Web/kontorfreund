@@ -1,4 +1,6 @@
 import pytest
+from django.conf import settings
+from django.urls import reverse
 
 from contacts.models import Kontakt
 
@@ -48,3 +50,11 @@ def test_rechnung_mit_vorgewaehltem_empfaenger(client):
 
     assert response.context["form"]["kontakt"].value() == kontakt.pk
     assert "Fahrschule Kaya (K-0001)" in response.text
+
+
+def test_rueckfragen_im_eigenen_dialog(client, anonym):
+    """Knöpfe mit data-confirm brauchen den Dialog auf jeder Seite, auch ohne Anmeldung."""
+    for seite in (client.get("/"), anonym.get(reverse("konten:anmelden"))):
+        assert seite.text.count('id="rueckfrage-dialog"') == 1
+    skript = (settings.BASE_DIR / "static/js/app.js").read_text(encoding="utf-8")
+    assert "window.confirm" not in skript

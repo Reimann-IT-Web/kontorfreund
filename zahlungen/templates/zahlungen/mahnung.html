@@ -58,7 +58,7 @@
       {% if loeschbar %}
       <form method="post" action="{% url 'zahlungen:mahnung_loeschen' mahnung.pk %}">
         {% csrf_token %}
-        <button class="btn btn-ghost btn-block" type="submit" data-confirm="Dieses Schreiben löschen? Tun Sie das nur, wenn Sie es nicht verschickt haben.">{% icon "x" %}Löschen, weil nicht verschickt</button>
+        <button class="btn btn-ghost btn-block" type="submit" data-confirm="Dieses Schreiben löschen?" data-confirm-text="Tun Sie das nur, wenn Sie es nicht verschickt haben.">{% icon "x" %}Löschen, weil nicht verschickt</button>
       </form>
       {% endif %}
     </section>

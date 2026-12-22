@@ -1,0 +1,14 @@
+{% load kf %}{# Rückfrage vor endgültigen Aktionen: Knöpfe mit data-confirm (Frage) und data-confirm-text (Erklärung), gefüllt von static/js/app.js. #}
+<dialog class="notice-dialog ask-dialog" id="rueckfrage-dialog" aria-labelledby="rueckfrage-titel" aria-describedby="rueckfrage-text">
+  <form method="dialog">
+    <span class="ask-icon">{% icon "alert" %}</span>
+    <div>
+      <h2 id="rueckfrage-titel"></h2>
+      <p id="rueckfrage-text"></p>
+    </div>
+    <p class="actions">
+      <button class="btn" value="abbrechen" autofocus>Abbrechen</button>
+      <button class="btn btn-primary" value="ja" data-rueckfrage-ja></button>
+    </p>
+  </form>
+</dialog>

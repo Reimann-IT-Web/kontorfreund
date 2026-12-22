@@ -36,7 +36,7 @@
     </div>
     <p class="actions">
       <button class="btn btn-sm" type="submit" formaction="{% url 'benachrichtigungen:testen' %}" formnovalidate>{% icon "send" %}Testnachricht senden</button>
-      <button class="btn btn-sm btn-ghost" type="submit" formaction="{% url 'benachrichtigungen:trennen' %}" formnovalidate data-confirm="Telegram trennen? Danach kommen keine Nachrichten mehr.">{% icon "x" %}Trennen</button>
+      <button class="btn btn-sm btn-ghost" type="submit" formaction="{% url 'benachrichtigungen:trennen' %}" formnovalidate data-confirm="Telegram trennen?" data-confirm-text="Danach kommen keine Nachrichten mehr.">{% icon "x" %}Trennen</button>
     </p>
   </section>
   {% else %}

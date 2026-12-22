@@ -2645,6 +2645,70 @@ dialog::backdrop {
   margin-top: var(--s5);
 }
 
+/* Rückfragen: ungespeicherte Eingaben, Löschen und andere endgültige Aktionen */
+.ask-dialog {
+  max-width: min(31rem, calc(100vw - 2rem));
+  border-radius: 14px;
+  transition: opacity 0.16s ease-out, transform 0.16s ease-out;
+}
+
+.ask-dialog::backdrop {
+  backdrop-filter: blur(3px);
+}
+
+@starting-style {
+  .ask-dialog[open] {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+}
+
+.ask-dialog form {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0 var(--s4);
+}
+
+.ask-dialog h2 {
+  margin-bottom: var(--s1);
+  overflow-wrap: anywhere;
+}
+
+/* Frage ohne Erklärung: auf der Höhe des Symbols */
+.ask-dialog form > div:has(> p[hidden]) {
+  align-self: center;
+}
+
+.ask-dialog h2:has(+ p[hidden]) {
+  margin: 0;
+}
+
+.ask-dialog form > div p {
+  margin: 0;
+  color: var(--ink-2);
+}
+
+.ask-dialog .actions {
+  grid-column: 1 / -1;
+}
+
+.ask-icon {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  background: var(--today-soft);
+  color: var(--today);
+}
+
+@media (max-width: 30rem) {
+  .ask-dialog .actions {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+}
+
 /* ---------- Einstellungen: Logo ---------- */
 
 .logo-feld {

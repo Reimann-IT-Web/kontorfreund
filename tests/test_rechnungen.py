@@ -1243,3 +1243,9 @@ def test_skonto_und_referenz_eingeklappt_solange_sie_leer_sind(client, firma, ku
 def test_beanstandete_eingaben_gelten_als_ungespeichert(client, firma, seite):
     assert "data-ungespeichert" not in client.get(reverse(seite)).text
     assert "data-ungespeichert" in client.post(reverse(seite), {"datum": "x"}).text
+
+
+@pytest.mark.parametrize("seite", ["invoicing:neu", "angebote:neu", "auftraege:neu"])
+def test_rueckfrage_vor_dem_verlassen_steht_im_editor(client, firma, seite):
+    """Ohne den Dialog bricht der Block [data-invoice] in static/js/app.js ab."""
+    assert client.get(reverse(seite)).text.count('id="ungespeichert-dialog"') == 1

@@ -22,7 +22,7 @@
   {% if entwuerfe %}
   <form method="post" action="{% url 'serien:festschreiben' serie.pk %}">
     {% csrf_token %}
-    <button class="btn btn-primary" type="submit" data-confirm="{{ entwuerfe }} Entw{{ entwuerfe|pluralize:'urf,ürfe' }} festschreiben? Die Rechnungen bekommen ihre Nummern in der Reihenfolge der Liste und lassen sich danach nicht mehr ändern.">{% icon "lock" %}{{ entwuerfe }} Entw{{ entwuerfe|pluralize:"urf,ürfe" }} festschreiben</button>
+    <button class="btn btn-primary" type="submit" data-confirm="{{ entwuerfe }} Entw{{ entwuerfe|pluralize:'urf,ürfe' }} festschreiben?" data-confirm-text="Die Rechnungen bekommen ihre Nummern in der Reihenfolge der Liste und lassen sich danach nicht mehr ändern.">{% icon "lock" %}{{ entwuerfe }} Entw{{ entwuerfe|pluralize:"urf,ürfe" }} festschreiben</button>
   </form>
   {% endif %}
   {% if zu_senden %}
@@ -40,7 +40,7 @@
   {% if einzuziehen %}
   <form method="post" action="{% url 'serien:eingezogen' serie.pk %}">
     {% csrf_token %}
-    <button class="btn" type="submit" data-confirm="{{ einzuziehen }} Lastschrift{{ einzuziehen|pluralize:'en' }} als eingezogen buchen? Buchen Sie erst, wenn der Einzug auf Ihrem Konto ist.">{% icon "check" %}{{ einzuziehen }} Lastschrift{{ einzuziehen|pluralize:"en" }} eingezogen</button>
+    <button class="btn" type="submit" data-confirm="{{ einzuziehen }} Lastschrift{{ einzuziehen|pluralize:'en' }} als eingezogen buchen?" data-confirm-text="Buchen Sie erst, wenn der Einzug auf Ihrem Konto ist.">{% icon "check" %}{{ einzuziehen }} Lastschrift{{ einzuziehen|pluralize:"en" }} eingezogen</button>
   </form>
   {% endif %}
 </div>

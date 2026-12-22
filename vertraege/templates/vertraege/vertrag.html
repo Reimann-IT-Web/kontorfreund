@@ -18,7 +18,7 @@
   </div>
   {% if vertrag.pk %}
   <div class="actions">
-    <form method="post" action="{% url 'vertraege:loeschen' vertrag.pk %}">{% csrf_token %}<button class="btn" type="submit" data-confirm="Vertrag „{{ vertrag.bezeichnung }}“ löschen? Seine Rechnungen und Entwürfe bleiben.">{% icon "x" %}Löschen</button></form>
+    <form method="post" action="{% url 'vertraege:loeschen' vertrag.pk %}">{% csrf_token %}<button class="btn" type="submit" data-confirm="Vertrag „{{ vertrag.bezeichnung }}“ löschen?" data-confirm-text="Seine Rechnungen und Entwürfe bleiben.">{% icon "x" %}Löschen</button></form>
   </div>
   {% endif %}
 </div>

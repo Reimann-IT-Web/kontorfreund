@@ -48,7 +48,7 @@
     {% else %}
     <form method="post" action="{% url 'contacts:kategorie_loeschen' k.pk %}">
       {% csrf_token %}
-      <button class="btn btn-ghost btn-sm" type="submit" data-confirm="Kategorie „{{ k }}“ löschen? Die Adressen selbst bleiben erhalten.">{% icon "trash" %}Löschen</button>
+      <button class="btn btn-ghost btn-sm" type="submit" data-confirm="Kategorie „{{ k }}“ löschen?" data-confirm-text="Die Adressen selbst bleiben erhalten.">{% icon "trash" %}Löschen</button>
     </form>
     {% endif %}
   </li>

@@ -743,21 +743,66 @@ if (rechnung) {
   const eingaben = () => new URLSearchParams(new FormData(rechnung)).toString();
   const gespeichert = "ungespeichert" in rechnung.dataset ? null : eingaben();
   let absenden = false;
+  const offen = () => !absenden && eingaben() !== gespeichert;
+
+  // Links und andere Formulare der Seite (Abmelden) fragen im eigenen Dialog nach.
+  const verlassenDialog = document.getElementById("ungespeichert-dialog");
+  let weiter = null;
+  const nachfragen = (e, aktion) => {
+    e.preventDefault();
+    weiter = aktion;
+    e.target.closest("dialog")?.close();
+    verlassenDialog.returnValue = "";
+    verlassenDialog.showModal();
+  };
+  verlassenDialog.addEventListener("close", () => {
+    if (verlassenDialog.returnValue !== "verlassen") return;
+    absenden = true;
+    weiter();
+  });
+  document.addEventListener("click", (e) => {
+    const link = e.target.closest("a[href]");
+    if (!link || e.defaultPrevented || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    if ((link.target && link.target !== "_self") || link.hasAttribute("download")) return;
+    if (!/^https?:$/.test(link.protocol)) return;
+    // Sprünge innerhalb der Seite, z. B. in der Schrittleiste, verlassen sie nicht.
+    if (link.getAttribute("href").startsWith("#")) return;
+    if (offen()) nachfragen(e, () => window.location.assign(link.href));
+  });
   document.addEventListener("submit", (e) => {
-    if (!e.defaultPrevented && (e.target === rechnung || e.target.id === "loeschen-form")) absenden = true;
+    if (e.defaultPrevented || (e.submitter?.formMethod || e.target.method) === "dialog") return;
+    if (e.target === rechnung || e.target.id === "loeschen-form") absenden = true;
+    else if (offen()) nachfragen(e, () => e.target.requestSubmit(e.submitter));
   });
   window.addEventListener("pageshow", () => {
     absenden = false;
   });
+  // Neu laden, Zurück und Schließen des Tabs kann nur der Browser selbst abfragen; das Aussehen
+  // seiner Meldung lässt sich nicht ändern.
   window.addEventListener("beforeunload", (e) => {
-    if (!absenden && eingaben() !== gespeichert) e.preventDefault();
+    if (offen()) e.preventDefault();
   });
 }
 
 // Sicherheitsabfrage vor endgültigen Aktionen, z. B. dem Löschen eines Entwurfs.
+// Die Bestätigung trägt die Beschriftung des Knopfs, der gefragt hat.
+const rueckfrage = document.getElementById("rueckfrage-dialog");
+let gefragt = null;
 document.addEventListener("click", (e) => {
   const knopf = e.target.closest("[data-confirm]");
-  if (knopf && !window.confirm(knopf.dataset.confirm)) e.preventDefault();
+  if (!knopf) return;
+  e.preventDefault();
+  gefragt = knopf;
+  const text = rueckfrage.querySelector("#rueckfrage-text");
+  rueckfrage.querySelector("#rueckfrage-titel").textContent = knopf.dataset.confirm;
+  text.textContent = knopf.dataset.confirmText ?? "";
+  text.hidden = !text.textContent;
+  rueckfrage.querySelector("[data-rueckfrage-ja]").textContent = knopf.textContent.trim();
+  rueckfrage.returnValue = "";
+  rueckfrage.showModal();
+});
+rueckfrage.addEventListener("close", () => {
+  if (rueckfrage.returnValue === "ja") gefragt.form.requestSubmit(gefragt);
 });
 
 // Knöpfe mit data-dialog öffnen eine Rückfrage, z. B. vor dem Stornieren.
