@@ -1676,6 +1676,7 @@ input:disabled {
 
 .range label {
   flex: 1;
+  min-width: 0;
 }
 
 .range-skonto label {
@@ -2938,6 +2939,14 @@ input[type="color"] {
   cursor: pointer;
 }
 
+.stack > .disclosure {
+  margin-top: 0;
+}
+
+.side-section .notice {
+  margin: var(--s3) 0 0;
+}
+
 .disclosure[open] > summary {
   margin-bottom: var(--s2);
 }
@@ -3297,7 +3306,9 @@ input[type="color"] {
     overflow-x: auto;
   }
 
+  /* Ohne den Überstand von 1px, sonst bekommt die Leiste auch senkrecht eine Bildlaufleiste. */
   .steps a {
+    margin-bottom: 0;
     font-size: var(--fs-sm);
   }
 

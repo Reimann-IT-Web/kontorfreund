@@ -18,7 +18,7 @@
   </div>
 </div>
 
-<form class="editor" id="angebot-form" method="post" data-invoice data-beleg="angebot" data-absender="{{ firma.vollstaendig|yesno:'1,0' }}" data-adressen="{% url 'contacts:liste' %}" data-steuerfrei="{{ firma.steuerfrei_hinweis }}" novalidate>
+<form class="editor" id="angebot-form" method="post" data-invoice{% if form.is_bound %} data-ungespeichert{% endif %} data-beleg="angebot" data-absender="{{ firma.vollstaendig|yesno:'1,0' }}" data-adressen="{% url 'contacts:liste' %}" data-steuerfrei="{{ firma.steuerfrei_hinweis }}" novalidate>
   {% csrf_token %}
   <div class="editor-main">
     <nav class="steps" aria-label="Schritte">

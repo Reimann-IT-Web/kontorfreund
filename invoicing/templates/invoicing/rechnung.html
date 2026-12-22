@@ -24,7 +24,7 @@
   </div>
 </div>
 
-<form class="editor" id="rechnung-form" method="post" data-invoice data-absender="{{ firma.vollstaendig|yesno:'1,0' }}" data-xrechnung-absender="{% if firma.telefon and firma.email and firma.iban %}1{% else %}0{% endif %}" data-adressen="{% url 'contacts:liste' %}" data-steuerfrei="{% if rechnung.ist_korrektur %}{{ rechnung.korrektur_zu.beleg.steuerhinweis }}{% else %}{{ firma.steuerfrei_hinweis }}{% endif %}"{% if rechnung.ist_korrektur %} data-korrektur="{{ rechnung.korrektur_zu.korrigierter_betrag|stringformat:'s' }}"{% endif %} novalidate>
+<form class="editor" id="rechnung-form" method="post" data-invoice{% if form.is_bound %} data-ungespeichert{% endif %} data-absender="{{ firma.vollstaendig|yesno:'1,0' }}" data-xrechnung-absender="{% if firma.telefon and firma.email and firma.iban %}1{% else %}0{% endif %}" data-adressen="{% url 'contacts:liste' %}" data-steuerfrei="{% if rechnung.ist_korrektur %}{{ rechnung.korrektur_zu.beleg.steuerhinweis }}{% else %}{{ firma.steuerfrei_hinweis }}{% endif %}"{% if rechnung.ist_korrektur %} data-korrektur="{{ rechnung.korrektur_zu.korrigierter_betrag|stringformat:'s' }}"{% endif %} novalidate>
   {% csrf_token %}
   <div class="editor-main">
     <nav class="steps" aria-label="Schritte">
@@ -54,11 +54,14 @@
           {% with t=rechnung.teilnehmer_daten %}{% if t and rechnung.kontakt.art == "firma" %}<p class="hint">Aus der <a href="{% url 'serien:serie' t.serie_id %}">Serie</a>: zu Händen {{ t.anschriftzeile }}{% if rechnung.email_an %}, per E-Mail an {{ rechnung.email_an }}{% endif %}.</p>{% endif %}{% endwith %}
           <p class="hint is-warn-text" data-address-missing hidden>Für die Rechnung fehlen Straße, PLZ oder Ort. <a href="#" data-address-edit>Adresse ergänzen</a></p>
           {% include "invoicing/anschrift_wahl.html" with f=form.lieferanschrift leer="Keine eigene Lieferanschrift" vorgabe="lieferung" hinweis="Steht auf dem Beleg unter dem Betreff." gesperrt=rechnung.ist_korrektur %}
-          <div class="field">
-            <label for="referenz">Käuferreferenz <span class="optional">optional</span></label>
-            {{ form.referenz }}
-            <p class="hint" id="referenz-hinweis">Nur nötig, wenn der Kunde sie verlangt; bei Behörden die Leitweg-ID. Leer lassen, um die aus der Adresse zu nehmen.</p>
-          </div>
+          <details class="disclosure" data-referenz-bereich{% if form.referenz.value or form.referenz.errors %} open{% endif %}>
+            <summary>Käuferreferenz <span class="optional">optional</span></summary>
+            <div class="field{% if form.referenz.errors %} has-error{% endif %}">
+              <label class="visually-hidden" for="referenz">Käuferreferenz</label>
+              {{ form.referenz }}
+              <p class="hint" id="referenz-hinweis">Nur nötig, wenn der Kunde sie verlangt; bei Behörden die Leitweg-ID. Leer lassen, um die aus der Adresse zu nehmen.</p>
+            </div>
+          </details>
         </div>
 
         <div class="stack">
@@ -83,17 +86,20 @@
             <p class="hint">Lastschrift braucht ein SEPA-Mandat an der Adresse und Ihre Gläubiger-ID. Fälligkeit ist dann der Tag des Einzugs.</p>
             {% for hinweis in lastschrift_hinweise %}<p class="hint is-warn-text">{{ hinweis }}</p>{% endfor %}
           </div>
-          <fieldset class="field{% if form.skonto_prozent.errors or form.skonto_tage.errors %} has-error{% endif %}"{% if rechnung.ist_korrektur %} hidden{% endif %}>
-            <legend>Skonto <span class="optional">optional</span></legend>
-            <div class="range range-skonto">
-              <label><span class="visually-hidden">Skonto in Prozent</span>{{ form.skonto_prozent }}</label>
-              <span aria-hidden="true">% bei Zahlung in</span>
-              <label><span class="visually-hidden">Skontofrist in Tagen</span>{{ form.skonto_tage }}</label>
-              <span aria-hidden="true">Tagen</span>
-            </div>
-            {% for fehler in form.skonto_prozent.errors|add:form.skonto_tage.errors %}<p class="field-error">{% icon "alert" %}<span>{{ fehler }}</span></p>{% endfor %}
-            <p class="hint" data-skonto-hinweis>Leer lassen, wenn Sie kein Skonto gewähren.</p>
-          </fieldset>
+          <details class="disclosure"{% if rechnung.ist_korrektur %} hidden{% endif %}{% if form.skonto_prozent.value or form.skonto_tage.value or form.skonto_prozent.errors or form.skonto_tage.errors %} open{% endif %}>
+            <summary>Skonto <span class="optional">optional</span></summary>
+            <fieldset class="field{% if form.skonto_prozent.errors or form.skonto_tage.errors %} has-error{% endif %}">
+              <legend class="visually-hidden">Skonto</legend>
+              <div class="range range-skonto">
+                <label><span class="visually-hidden">Skonto in Prozent</span>{{ form.skonto_prozent }}</label>
+                <span aria-hidden="true">% bei Zahlung in</span>
+                <label><span class="visually-hidden">Skontofrist in Tagen</span>{{ form.skonto_tage }}</label>
+                <span aria-hidden="true">Tagen</span>
+              </div>
+              {% for fehler in form.skonto_prozent.errors|add:form.skonto_tage.errors %}<p class="field-error">{% icon "alert" %}<span>{{ fehler }}</span></p>{% endfor %}
+              <p class="hint" data-skonto-hinweis>Leer lassen, wenn Sie kein Skonto gewähren.</p>
+            </fieldset>
+          </details>
           <div class="field">
             <label for="steuerfall">Umsatzsteuer</label>
             {{ form.steuerfall }}

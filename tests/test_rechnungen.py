@@ -1,6 +1,7 @@
 """Rechnung schreiben, festschreiben und versenden – mit erfundenen Daten."""
 
 import hashlib
+import re
 import smtplib
 from datetime import UTC, date, datetime, timedelta
 from decimal import Decimal
@@ -1209,3 +1210,36 @@ def test_editor_zeigt_ohne_einheit(client, firma, kunde):
     # Neue Positionen beginnen weiter mit „Stück“.
     vorlage = seite.split('<template id="position-vorlage">')[1].split("</template>")[0]
     assert " selected" not in vorlage and vorlage.index("Stück") < vorlage.index("ohne")
+
+
+def test_skonto_und_referenz_eingeklappt_solange_sie_leer_sind(client, firma, kunde):
+    def bereiche(seite):
+        return {
+            name: bool(re.search(rf"<details[^>]* open>\s*<summary>{name}", seite))
+            for name in ("Skonto", "Käuferreferenz")
+        }
+
+    neu = client.get(reverse("invoicing:neu")).text
+    assert "<summary>Skonto" in neu and "<summary>Käuferreferenz" in neu
+    assert bereiche(neu) == {"Skonto": False, "Käuferreferenz": False}
+    client.post(
+        reverse("invoicing:neu"),
+        formular(
+            kunde, "speichern", skonto_prozent="2", skonto_tage="7", referenz="B-17"
+        ),
+    )
+    entwurf = Rechnung.objects.get()
+    seite = client.get(reverse("invoicing:bearbeiten", args=[entwurf.pk])).text
+    assert bereiche(seite) == {"Skonto": True, "Käuferreferenz": True}
+    # Ein Fehler in einem eingeklappten Feld muss sichtbar sein.
+    fehler = client.post(
+        reverse("invoicing:neu"), formular(kunde, "speichern", skonto_prozent="2")
+    ).text
+    assert bereiche(fehler)["Skonto"]
+    assert "Bitte die Tage für das Skonto eintragen." in fehler
+
+
+@pytest.mark.parametrize("seite", ["invoicing:neu", "angebote:neu", "auftraege:neu"])
+def test_beanstandete_eingaben_gelten_als_ungespeichert(client, firma, seite):
+    assert "data-ungespeichert" not in client.get(reverse(seite)).text
+    assert "data-ungespeichert" in client.post(reverse(seite), {"datum": "x"}).text

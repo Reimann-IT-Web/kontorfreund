@@ -307,3 +307,14 @@ def test_fremde_dateien_werden_abgewiesen(client, settings):
             ).status_code
             == 404
         )
+
+
+def test_uebersicht_warnt_ohne_zweiten_speicherort(
+    beleg, eingerichtet, client, tmp_path
+):
+    warnung = "Ihre Sicherungen liegen nur auf diesem Rechner."
+    assert warnung in client.get(reverse("core:start")).text
+    usb = tmp_path / "usb"
+    usb.mkdir()
+    sicherung.einstellen(str(usb), 3)
+    assert warnung not in client.get(reverse("core:start")).text

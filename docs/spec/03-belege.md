@@ -18,6 +18,7 @@ Entwurf – wird vor Beginn von Phase 2 verfeinert und erneut freigegeben.
 - Kopf- und Fußtexte als Textbausteine. Zahlungsbedingungen: Zahlungsziel in Tagen, optional Skonto (Prozent und Frist).
 - Rabatt in Prozent auf die Summe aller Positionen, optional, für Rechnung, Angebot und Auftragsbestätigung (unter 100 %). Der Beleg zeigt Zwischensumme und Rabatt über Netto bzw. Gesamtbetrag; in der E-Rechnung ist er ein Abschlag auf Belegebene (BG-20) mit der Steuerkategorie der Positionen. Angebot, Auftragsbestätigung und Rechnung reichen ihn weiter; Stornorechnung und Rechnungskorrektur übernehmen ihn vom Original, dort ist er nicht änderbar.
 - Belege kopieren, z. B. für die gleiche Rechnung wie im Vormonat.
+- Die Editoren von Rechnung, Angebot und Auftragsbestätigung fragen nach, bevor nicht gespeicherte Eingaben verloren gehen. Skonto und Käuferreferenz sind in der Rechnung eingeklappt, solange sie leer sind und die Adresse keine Käuferreferenz verlangt.
 
 ## B-3 Nummernkreise
 

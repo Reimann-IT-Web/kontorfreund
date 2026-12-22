@@ -211,7 +211,12 @@
       <p><a class="btn btn-sm" href="{% url 'backups:uebersicht' %}">{% icon "database" %}Ansehen</a></p>
       {% else %}
       <p class="facts-line"><span>Zuletzt gesichert</span><span>{% if sicherung.zuletzt %}{{ sicherung.zuletzt|date:"d.m.Y, H:i" }}{% else %}noch nie{% endif %}</span></p>
-      {% if not sicherung.ziel %}<p class="small muted">Nur auf diesem Rechner. <a href="{% url 'backups:uebersicht' %}">Zweiten Speicherort eintragen</a></p>{% endif %}
+      {% if not sicherung.ziel %}
+      <div class="notice notice-warn">
+        <p><strong>Ihre Sicherungen liegen nur auf diesem Rechner.</strong> Fällt die Festplatte aus, sind sie mit verloren.</p>
+        <p><a class="btn btn-sm" href="{% url 'backups:uebersicht' %}#t-ort">{% icon "database" %}Zweiten Speicherort eintragen</a></p>
+      </div>
+      {% endif %}
       {% endif %}
     </section>
     {% endif %}

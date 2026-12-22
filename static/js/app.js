@@ -552,6 +552,14 @@ if (rechnung) {
       zahlweg.value = auswahl.selectedOptions[0]?.dataset.lastschrift === "1" ? "lastschrift" : "ueberweisung";
     });
   }
+  // Eingeklappte Käuferreferenz öffnen, wenn die Adresse eine hat oder die XRechnung sie braucht.
+  const referenzBereich = rechnung.querySelector("[data-referenz-bereich]");
+  const referenzOeffnen = () => {
+    const daten = auswahl.selectedOptions[0]?.dataset;
+    if (referenzBereich && (daten?.referenz || daten?.xrechnung === "1")) referenzBereich.open = true;
+  };
+  auswahl.addEventListener("change", referenzOeffnen);
+  referenzOeffnen();
   const karte = rechnung.querySelector("[data-address-card]");
   const anschriftFehlt = rechnung.querySelector("[data-address-missing]");
 
@@ -729,6 +737,21 @@ if (rechnung) {
   rechnung.querySelectorAll(".step").forEach((schritt) => beobachter.observe(schritt));
 
   rechnen();
+
+  // Vor dem Verlassen warnen, solange Eingaben nicht gespeichert sind. Hat der Server die
+  // Eingaben beanstandet, steht die Seite schon mit ungespeicherten Eingaben da (data-ungespeichert).
+  const eingaben = () => new URLSearchParams(new FormData(rechnung)).toString();
+  const gespeichert = "ungespeichert" in rechnung.dataset ? null : eingaben();
+  let absenden = false;
+  document.addEventListener("submit", (e) => {
+    if (!e.defaultPrevented && (e.target === rechnung || e.target.id === "loeschen-form")) absenden = true;
+  });
+  window.addEventListener("pageshow", () => {
+    absenden = false;
+  });
+  window.addEventListener("beforeunload", (e) => {
+    if (!absenden && eingaben() !== gespeichert) e.preventDefault();
+  });
 }
 
 // Sicherheitsabfrage vor endgültigen Aktionen, z. B. dem Löschen eines Entwurfs.
