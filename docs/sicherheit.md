@@ -166,6 +166,7 @@ Die Datenbank selbst ist nicht verschlüsselt. Das ist begründet: Am Einzelplat
 - **Bestand:** `uv.lock` nennt jede Bibliothek mit Version und Hash; jedes Release enthält zusätzlich eine SBOM im Format CycloneDX.
 - **Bezugsquellen:** Bibliotheken nur von PyPI. GitHub Actions nur von GitHub und Astral, bewusst nach Version statt nach Hash.
 - **Kritische oder hohe Lücke** (`pip-audit` hält bei jedem Push die CI an): neue Version innerhalb von 7 Tagen.
+- **Ausnahme seit 22.12.2026:** CVE-2026-137940 in Pillow 13.0.0, Absturz bei Division oder Modulo mit `ImageMath`. Kontorfreund und seine Bibliotheken rufen `ImageMath` nicht auf, eine korrigierte Version gibt es noch nicht. Die CI übergeht nur diese Meldung. Sobald Pillow 13.1.0 auf PyPI steht: aktualisieren und die Ausnahme in `ci.yml` entfernen.
 - **Mittlere oder niedrige Lücke:** mit der nächsten Version, spätestens nach 30 Tagen.
 - **Ohne bekannte Lücke:** Updates mindestens jedes Vierteljahr prüfen (`uv lock --upgrade`, danach alle Tests und die CI).
 

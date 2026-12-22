@@ -24,7 +24,8 @@ jobs:
       - name: Bekannte Sicherheitslücken in Abhängigkeiten
         run: |
           uv export --format requirements-txt --no-dev --no-emit-project -o requirements.txt
-          uvx pip-audit -r requirements.txt --require-hashes --disable-pip
+          # Geprüfte Ausnahme, Begründung in docs/sicherheit.md unter „Bibliotheken“. Mit Pillow 13.1.0 entfernen.
+          uvx pip-audit -r requirements.txt --require-hashes --disable-pip --ignore-vuln CVE-2026-137940
 
   tests:
     name: Tests (${{ matrix.os }})
