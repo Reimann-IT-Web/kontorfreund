@@ -1,5 +1,15 @@
 # Änderungen
 
+## 0.49.0 – 22.12.2026
+
+- Rechnung, Angebot und Auftragsbestätigung: Verlassen Sie die Seite mit Eingaben, die noch nicht gespeichert sind, fragt der Browser vorher nach. Bisher gingen sie ohne Warnung verloren.
+- Rechnung: „Skonto“ und „Käuferreferenz“ sind eingeklappt, solange sie leer sind; ein Klick öffnet sie. Hat die Adresse eine Käuferreferenz oder braucht sie eine XRechnung, ist das Feld offen.
+- Übersicht: Liegen Ihre Sicherungen nur auf diesem Rechner, steht das deutlicher da, mit einem Knopf zum Eintragen eines zweiten Speicherorts.
+- Windows: Kontorfreund schützt seinen Datenordner jetzt selbst vor anderen Konten auf demselben Rechner. Manche Programme geben weiteren Konten Leserechte auf den ganzen Benutzerordner, und die galten auch für Ihre Kundendaten. Zugriff haben noch Sie, Administratoren und Windows selbst. Ein selbst gewählter Datenordner und die portable Fassung bleiben unverändert.
+- Im Rechnungsformular ragt das zweite Datum des Leistungszeitraums in schmaleren Fenstern nicht mehr über den Rand.
+- Auf dem Handy steht neben den Schritten der Rechnung keine Bildlaufleiste mehr.
+- Sicherheitsupdate des Web-Frameworks Django auf 6.1.4.
+
 ## 0.48.2 – 18.11.2026
 
 - Übersicht: Überfällige Rechnungen sehen ruhiger aus. Rechts steht in jeder Zeile genau ein Knopf „Zahlung buchen“, gleich breit und an derselben Stelle. Ist eine Zahlungserinnerung oder Mahnung fällig, steht sie als Link unter der Rechnung, etwa „Zahlungserinnerung schreiben“.
