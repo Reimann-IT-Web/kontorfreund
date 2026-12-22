@@ -30,7 +30,7 @@ import time
 import webbrowser
 from pathlib import Path
 
-from core import firmen
+from core import firmen, ordnerschutz
 
 
 def programmordner():
@@ -179,8 +179,12 @@ def main():
         return
     if hintergrund:
         minimieren()
+    haupt = Path(os.environ["APP_HAUPTORDNER"])
+    if not portabel() and haupt == datenordner():
+        haupt.mkdir(mode=0o700, parents=True, exist_ok=True)
+        ordnerschutz.schuetzen(haupt)
     try:
-        sys.exit(betreiben(Path(os.environ["APP_HAUPTORDNER"]), hintergrund))
+        sys.exit(betreiben(haupt, hintergrund))
     except KeyboardInterrupt:
         pass
 

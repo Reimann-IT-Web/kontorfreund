@@ -16,7 +16,8 @@ Das Programm schützt vor:
 - schädlichen Dateien (E-Rechnungen, Anhänge, Logos, Sicherungen),
 - Benutzern mit weniger Rechten (Mitarbeiter, Prüfer),
 - jemandem am Rechner, der das Kennwort nicht kennt,
-- anderen Programmen auf dem Rechner, die nur über HTTP zugreifen.
+- anderen Programmen auf dem Rechner, die nur über HTTP zugreifen,
+- anderen Konten auf dem Rechner ohne Administratorrechte: Unter macOS und Linux legt das Programm den Datenordner nur für den eigenen Benutzer an. Unter Windows nimmt das Startprogramm ihn aus der Vererbung (`core/ordnerschutz.py`), Zugriff behalten der Benutzer, Administratoren und das System. Das gilt für den Ordner im Benutzerordner; einen selbst gewählten (`APP_DATA_DIR`) und den der portablen Fassung schützt der Anwender. Scheitert es, startet das Programm trotzdem und meldet es in seinem Fenster.
 
 Wer mit dem Windows-Konto des Anwenders arbeitet, kann den Datenordner lesen. Davor schützen nur die Anmeldung am Betriebssystem, die Bildschirmsperre und eine verschlüsselte Festplatte. Diese Maßnahmen fragt die Verfahrensdokumentation als TOM ab.
 
@@ -125,7 +126,7 @@ Felder:
 | Zweck | Verfahren | Schlüssel und Werte | Ort |
 |---|---|---|---|
 | Kennwörter der Benutzer | Argon2id | 2 Durchläufe, 100 MiB, 8 Threads, Salz je Kennwort | Datenbank |
-| Sitzungen, CSRF, Meldungen | HMAC-SHA256 (Django) | `SECRET_KEY`, 50 Zeichen aus `secrets` (rund 300 Bit), je Firma eigener | `<Daten>/secret_key`, nur für den eigenen Benutzer lesbar |
+| Sitzungen, CSRF, Meldungen | HMAC-SHA256 (Django) | `SECRET_KEY`, 50 Zeichen aus `secrets` (rund 300 Bit), je Firma eigener | `<Daten>/secret_key`, nicht lesbar für andere Konten ohne Administratorrechte |
 | Sicherungen | scrypt (N = 2^17, r = 8, p = 1), dann AES-256-GCM in Blöcken zu 1 MiB | Schlüssel aus dem Kennwort der Sicherung, Salz zufällig | abgeleiteter Schlüssel in `<Daten>/datensicherung.json`, nie in einer Sicherung |
 | Zwei-Faktor-Anmeldung | TOTP, HMAC-SHA1 (RFC 6238) | 160-Bit-Geheimnis je Benutzer | Datenbank |
 | Belege, Fassungen, Inhalt der Sicherung | SHA-256 | – | Datenbank, Inhaltsverzeichnis der Sicherung |
@@ -488,7 +489,7 @@ Alle 253 Anforderungen der Stufen 1 und 2: 161 erfüllt, 12 mit Begründung abwe
 | 13.2.3 | 2 | entfällt | Standard-Zugangsdaten | Keine Zugangsdaten zwischen Teilen des Programms. |
 | 13.2.4 | 2 | erfüllt | Erlaubte Ziele | Ausgehend nur Telegram und GitHub (feste Rechner) und der SMTP-Server des Inhabers. |
 | 13.2.5 | 2 | erfüllt | Laden von außen | Das Programm lädt nichts nach; Dateien nur aus Programm- und Datenordner. |
-| 13.3.1 | 2 | begründet | Geheimnisse | Nichts im Quellcode oder Paket. `SECRET_KEY` und Sicherungsschlüssel als Dateien im Datenordner (nur für den eigenen Benutzer lesbar), TOTP-Geheimnisse, Telegram-Bot-Schlüssel und SMTP-Kennwort in der Datenbank. Kein Schlüsseltresor: Am Einzelplatz schützt das Benutzerkonto des Betriebssystems, Sicherungen sind verschlüsselt. |
+| 13.3.1 | 2 | begründet | Geheimnisse | Nichts im Quellcode oder Paket. `SECRET_KEY` und Sicherungsschlüssel als Dateien im Datenordner (nicht lesbar für andere Konten ohne Administratorrechte), TOTP-Geheimnisse, Telegram-Bot-Schlüssel und SMTP-Kennwort in der Datenbank. Kein Schlüsseltresor: Am Einzelplatz schützt das Benutzerkonto des Betriebssystems, Sicherungen sind verschlüsselt. |
 | 13.3.2 | 2 | erfüllt | Zugriff auf Geheimnisse | Nur der Inhaber erreicht die Einstellungen; Bot-Schlüssel und SMTP-Kennwort gehen nie zurück an den Browser und fehlen in Protokoll und Exporten. |
 | 13.4.1 | 1 | erfüllt | Keine .git-Ordner | Das Paket enthält nur die Ordner aus `packaging/kontorfreund.spec`. |
 | 13.4.2 | 2 | erfüllt | Kein Debug | `DEBUG` nur mit `APP_DEBUG=1`, im Paket aus. |

@@ -12,7 +12,7 @@ from django.utils.csp import CSP
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 DATA_DIR = Path(os.environ.get("APP_DATA_DIR", BASE_DIR / "data"))
-# Nur für den eigenen Benutzer lesbar (macOS, Linux); Windows schützt den Benutzerordner selbst.
+# Nur für den eigenen Benutzer lesbar (macOS, Linux); unter Windows siehe core/ordnerschutz.py.
 DATA_DIR.mkdir(mode=0o700, parents=True, exist_ok=True)
 # Mehrere Firmen (core/firmen.py): der Ordner mit allen Firmen und welche hier offen ist.
 HAUPTORDNER = Path(os.environ.get("APP_HAUPTORDNER", DATA_DIR))

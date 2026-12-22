@@ -16,11 +16,12 @@ Entwurf – wird vor Beginn von Phase 4 verfeinert und erneut freigegeben.
 - Sicherungen sind mit einem Kennwort verschlüsselt. Das Programm sagt deutlich, dass ohne dieses Kennwort keine Wiederherstellung möglich ist.
 - Wiederherstellung mit Vorschau (Datum, Umfang); der aktuelle Stand wird vorher gesichert.
 - Vor jedem Update entsteht automatisch eine Sicherung.
-- Belege müssen 8 Jahre verfügbar bleiben. Deshalb fragt die Einrichtung nach einem zweiten Sicherungsziel an einem anderen Ort (NAS, USB-Platte, verschlüsselter Speicher in der EU), und das Programm warnt, wenn die letzte erfolgreiche Sicherung älter als 7 Tage ist.
+- Belege müssen 8 Jahre verfügbar bleiben. Deshalb fragt die Einrichtung nach einem zweiten Sicherungsziel an einem anderen Ort (NAS, USB-Platte, verschlüsselter Speicher in der EU), und das Programm warnt, wenn die letzte erfolgreiche Sicherung älter als 7 Tage ist. Fehlt das zweite Ziel, weist die Übersicht den Inhaber deutlich darauf hin.
 
 ## D-3 Installation
 
 - Einzelplatz: Installationspaket für Windows, macOS und Linux. Startet lokal und öffnet den Browser. Datenbank SQLite.
+- Den Datenordner im Benutzerordner können andere Konten desselben Rechners nicht lesen, außer Administratoren. Das Programm stellt das beim Start selbst sicher. Selbst gewählte Ordner und die portable Fassung bleiben, wie sie sind.
 - Netzwerk oder Server: Docker-Image mit PostgreSQL (Docker Compose), z. B. auf einem NAS. HTTPS über einen Reverse Proxy.
 - Updates migrieren die Datenbank automatisch, mit Sicherung davor.
 
